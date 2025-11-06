@@ -1,0 +1,293 @@
+# Welcome to your Expo app 👋
+
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+
+## Get started
+
+1. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+2. Start the app
+
+   ```bash
+   npx expo start
+   ```
+
+In the output, you'll find options to open the app in a
+
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+
+You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Get a fresh project
+
+When you're ready, run:
+
+```bash
+npm run reset-project
+```
+
+This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+
+## Learn more
+
+To learn more about developing your project with Expo, look at the following resources:
+
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+
+## Join the community
+
+Join our community of developers creating universal apps.
+
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+# Simple Store - E-commerce Mobile App
+
+A minimal, clean shopping application with authentication built with React Native and Expo Router.
+
+## 🎯 Features
+
+### 🔐 Authentication Flow
+- **Splash Screen**: Animated welcome screen with app branding
+- **Login Form**: Email and password validation with error handling
+- **Form Validation**: 
+  - Email format validation (user@domain.com)
+  - Password minimum length (6 characters)
+  - Real-time error feedback
+  - Loading states during authentication
+- **Logout**: Secure logout functionality in settings
+
+### 🛍️ E-commerce Features
+- **Product Browsing**: Simple, minimal product list (3 items)
+- **Shopping Cart**: Add, remove, and manage quantities
+- **Navigation**: Drawer + Tab navigation for easy access
+- **Settings**: User preferences and account management
+
+### 🎨 Design
+- **Black & White Theme**: Clean, minimalist design
+- **Responsive**: Works on iOS, Android, and Web
+- **Haptic Feedback**: Enhanced user experience with tactile responses
+- **Smooth Animations**: Professional fade-in and scale effects
+
+## 📱 Navigation Flow
+
+```
+Splash Screen (3s)
+    ↓
+Login Screen
+    ↓
+Main App (Drawer Navigation)
+    ├── Home (Tabs)
+    │   ├── Home
+    │   ├── Products
+    │   └── Favorites
+    ├── Settings (with Logout)
+    └── Cart
+```
+
+## 📂 Project Structure
+
+```
+app/
+├── modal.tsx          # Splash Screen
+├── about.tsx          # Login Screen
+├── (drawer)/          # Main App
+│   ├── _layout.tsx    # Tab Navigation
+│   ├── index.tsx      # Home Tab
+│   ├── products.tsx   # Products Tab
+│   └── favorites.tsx  # Favorites Tab
+├── settings.tsx       # Settings & Logout
+└── cart.tsx           # Shopping Cart
+
+context/
+└── CartContext.tsx    # Cart State Management
+
+components/
+└── ui/
+    └── FancyScrollView.tsx  # Product List Component
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
+- Expo CLI
+- iOS Simulator / Android Emulator / Expo Go app
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/leandre000/e-commerce-mobile.git
+   cd e-commerce-mobile/mobexp
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
+
+4. **Run on your preferred platform**
+   - Press `w` for web
+   - Press `a` for Android
+   - Press `i` for iOS
+   - Scan QR code with Expo Go app
+
+## 🔑 Test Credentials
+
+For testing the login form, use any valid email format and password with 6+ characters:
+
+- **Email**: `test@example.com`
+- **Password**: `password123`
+
+## ✅ Form Validation Rules
+
+### Email Validation
+- ✓ Required field
+- ✓ Must match email format: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`
+- ✓ Error messages:
+  - Empty: "Email is required"
+  - Invalid: "Please enter a valid email"
+
+### Password Validation
+- ✓ Required field
+- ✓ Minimum 6 characters
+- ✓ Error messages:
+  - Empty: "Password is required"
+  - Too short: "Password must be at least 6 characters"
+
+## 🎨 Color Scheme
+
+```typescript
+const colors = {
+  background: '#000',      // Pure black
+  surface: '#111',         // Dark gray
+  border: '#333',          // Medium gray
+  textPrimary: '#fff',     // White
+  textSecondary: '#ccc',   // Light gray
+  textTertiary: '#999',    // Medium gray
+  error: '#ff4444',        // Red
+  accent: '#fff',          // White (buttons)
+};
+```
+
+## 🛠️ Tech Stack
+
+- **React Native** - Mobile framework
+- **Expo Router** - File-based routing
+- **TypeScript** - Type safety
+- **Expo Haptics** - Tactile feedback
+- **Context API** - State management
+- **Animated API** - Smooth animations
+
+## 📋 Available Scripts
+
+```bash
+npm start          # Start Expo development server
+npm run android    # Run on Android emulator
+npm run ios        # Run on iOS simulator
+npm run web        # Run in web browser
+npm run lint       # Run ESLint
+```
+
+## 🔒 Security Features
+
+- ✓ Client-side validation
+- ✓ Secure password entry (masked input)
+- ✓ Protected routes (login required)
+- ✓ Logout functionality
+- ✓ Form error handling
+
+## 📱 User Experience Features
+
+### Splash Screen
+- Fade-in animation (1000ms)
+- Scale animation with spring effect
+- Auto-navigation after 3 seconds
+
+### Login Form
+- Real-time validation
+- Error clearing on input
+- Loading states
+- Haptic feedback on success/error
+- Keyboard-aware scrolling
+- Platform-specific behavior
+
+### Main App
+- Smooth navigation transitions
+- Cart persistence
+- Haptic feedback on interactions
+- Pull-to-refresh support
+
+## 🚧 Future Enhancements
+
+### Phase 1: Backend Integration
+- [ ] API integration
+- [ ] Secure token storage
+- [ ] Session management
+- [ ] User registration
+
+### Phase 2: Enhanced Auth
+- [ ] Password reset flow
+- [ ] Remember me functionality
+- [ ] Social login (Google, Apple)
+- [ ] Biometric authentication
+
+### Phase 3: E-commerce
+- [ ] Product search
+- [ ] Filters and sorting
+- [ ] Wishlist functionality
+- [ ] Order history
+- [ ] Payment integration
+
+### Phase 4: Polish
+- [ ] Offline support
+- [ ] Push notifications
+- [ ] Analytics integration
+- [ ] Performance optimization
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**Issue**: Splash screen doesn't navigate
+**Solution**: Check that the timer cleanup is working properly
+
+**Issue**: Validation not working
+**Solution**: Verify regex patterns and state updates
+
+**Issue**: Haptic feedback not working
+**Solution**: Ensure device supports haptics and permissions are granted
+
+**Issue**: Keyboard covers input fields
+**Solution**: KeyboardAvoidingView is implemented, check platform-specific behavior
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 👥 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📞 Support
+
+For issues and questions, please open an issue on GitHub.
+
+---
+
+**Built with ❤️ using React Native and Expo**
